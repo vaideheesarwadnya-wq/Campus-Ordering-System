@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Canteen Order System</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: black; color: white; padding: 15px; text-align: center; }
+    .canteens { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 20px; }
+    .card { border: 1px solid #ddd; padding: 15px; border-radius: 10px; text-align: center; cursor: pointer; background: #fff; font-weight:bold; }
+    .menu { padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    table, th, td { border: 1px solid #999; }
+    th, td { padding: 10px; text-align: center; }
+    .order { padding: 20px; background: black; color:white; }
+    input, select { width: 100%; padding: 8px; margin: 8px 0; }
+    button { padding: 10px 15px; border: none; background: black ; color: white; cursor: pointer; border-radius: 5px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Campus Canteen Order System</h1>
+  </header>
+
+  <section class="canteens">
+    <div class="card">Canteen 1</div>
+    <div class="card">Canteen 2</div>
+    <div class="card">Canteen 3</div>
+    <div class="card">Canteen 4</div>
+  </section>
+
+  <section class="menu">
+    <h2 id="menuTitle">Menu</h2>
+    <table id="menuTable">
+      <tr><th>Item</th><th>Price</th></tr>
+    </table>
+  </section>
+
+  <section class="order">
+    <h2>Place Order</h2>
+    <form id="orderForm">
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="text" id="roll" placeholder="Roll Number">
+
+      <select id="canteen">
+        <option>Select Canteen</option>
+        <option>Canteen 1</option>
+        <option>Canteen 2</option>
+        <option>Canteen 3</option>
+        <option>Canteen 4</option>
+      </select>
+
+      <select id="item">
+        <option>Select Item</option>
+      </select>
+
+      <input type="number" id="qty" placeholder="Quantity">
+
+      <button type="button" onclick="placeOrder()">Submit Order</button>
+    </form>
+  </section>
+
+  <script>
+    const menus = {
+      "Canteen 1": [
+        ["Poha", "₹20/30"],
+        ["Momos", "₹80"],
+        ["Spring Roll", "₹120"],
+        ["Misal", "₹90"],
+        ["Thali", "₹100"]
+      ],
+      "Canteen 2": [
+        ["Maggie", "₹40"],
+        ["Veg Burger", "₹60"],
+        ["French Fries", "₹70"],
+        ["Cheese Sandwich", "₹60"]
+      ],
+      "Canteen 3": [
+        ["Plain Dosa", "₹50"],
+        ["Masala Dosa", "₹70"],
+        ["Cut Dosa", "₹80"],
+        ["Masala Maggie", "₹40"],
+        ["Plain Maggie", "₹30"],
+        ["Pohe", "₹10"],
+        ["Noodles", "₹120"]
+      ],
+      "Canteen 4": [
+        ["Bhelpuri", "₹40"],
+        ["Masala Maggie", "₹50"],
+        ["Cold Coffee", "₹40"],
+        ["Peri Peri Fries", "₹70"]
+      ]
+    };
+
+    // Show Menu on Click
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        let selected = card.textContent.trim();
+        let menuData = menus[selected];
+
+        let table = document.getElementById('menuTable');
+        let title = document.getElementById('menuTitle');
+
+        title.textContent = selected + " - Menu";
+        table.innerHTML = `<tr><th>Item</th><th>Price</th></tr>`;
+
+        menuData.forEach(row => {
+          table.innerHTML += `<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`;
+        });
+
+        window.scrollTo({ top: document.querySelector('.menu').offsetTop, behavior: 'smooth' });
+      });
+    });
+
+    function placeOrder() {
+      let name = document.getElementById("name").value;
+      let roll = document.getElementById("roll").value;
+      let canteen = document.getElementById("canteen").value;
+      let item = document.getElementById("item").value;
+      let qty = document.getElementById("qty").value;
+
+      if (!name || !roll || canteen === "Select Canteen" || item === "Select Item" || qty <= 0) {
+        alert("Please fill all fields correctly.");
+        return;
+      }
+
+      alert("Order placed successfully! Pick up in 15 minutes.");
+    }
+  </script>
+
+</body>
+</html>
